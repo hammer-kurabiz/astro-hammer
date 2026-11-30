@@ -1,0 +1,5 @@
+# 例: すべてのボットにサイトのスキャンとインデックスを許可します。
+# 完全な構文: https://developers.google.com/search/docs/advanced/robots/create-robots-txt
+User-agent: *
+Allow: /
+Sitemap: https://example.com/sitemap-index.xml
