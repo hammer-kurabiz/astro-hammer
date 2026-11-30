@@ -1,18 +1,12 @@
 ---
 const siteTitle = '東和精工株式会社 | 精度で、応える。';
 const siteDescription = '金属部品の切削加工から試作・小ロット製作まで。東和精工の対応加工、会社概要、ご相談方法をご案内します。学習課題用の架空企業サイトです。';
+
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="ja">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={siteDescription} />
-		<title>{siteTitle}</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={siteTitle} description={siteDescription}>
+	<main id="main">
+		<h1>東和精工株式会社</h1>
+	</main>
+</BaseLayout>
