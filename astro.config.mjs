@@ -4,7 +4,9 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://example.com',
+    site: 'https://kbzdemo.xsrv.jp',
+    base: '/hamaoka/astro',
+    trailingSlash: 'always',
     integrations: [sitemap()],
     server: {
         port: 3000,

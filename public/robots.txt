@@ -2,4 +2,4 @@
 # 完全な構文: https://developers.google.com/search/docs/advanced/robots/create-robots-txt
 User-agent: *
 Allow: /
-Sitemap: https://example.com/sitemap-index.xml
+Sitemap: https://kbzdemo.xsrv.jp/hamaoka/astro/sitemap-index.xml

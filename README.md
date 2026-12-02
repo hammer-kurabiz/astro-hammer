@@ -19,7 +19,7 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示されたURLを開きます。既定の開発用ポートは `3000` です。
+ターミナルに表示されたURLを開きます。既定では `http://localhost:3000/hamaoka/astro/` です。
 
 ## ビルドとプレビュー
 
@@ -29,6 +29,8 @@ npm run preview
 ```
 
 静的ファイルは `build/` に生成されます。開発サーバーを起動中の場合は停止してからプレビューを起動するか、`npm run preview -- --port 4321` のように別のポートを指定できます。
+
+公開先の `/hamaoka/astro/` に `build/` の中身をフォルダ構成ごとアップロードします。公開先を変更するときは、`astro.config.mjs` の `site` と `base`、`public/robots.txt` のサイトマップURLを合わせて更新します。
 
 ## ファイル構成
 
