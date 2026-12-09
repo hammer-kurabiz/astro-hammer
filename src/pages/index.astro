@@ -4,11 +4,12 @@ const siteDescription = '金属部品の切削加工から試作・小ロット�
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import { news } from '../data/news.js';
+import { formatNewsDate, getLatestNews, newsArticlePath, newsPath } from '../data/microcms-news';
 import { services } from '../data/services.js';
 import { imageUrl } from '../assets/img/image-url';
 import '../assets/scss/style-top.scss';
 
+const news = await getLatestNews(3);
 const heroImage = imageUrl('machining.jpg');
 ---
 
@@ -41,14 +42,14 @@ const heroImage = imageUrl('machining.jpg');
 			>
 				<div class="news-content">
 					<div class="news-header">
-						<h2 id="news-heading" class="small-heading">お知らせ</h2>
+						<h2 id="news-heading" class="small-heading"><a href={newsPath}>お知らせ</a></h2>
 					</div>
 					<ul class="news-list" aria-live="off">
-						{news.map(({ date, category, title }) => (
+						{news.map(({ id, publishedAt, category, title }) => (
 							<li class="news-item">
-								<time datetime={date}>{date.replaceAll('-', '.')}</time>
-								<span class="tag">{category}</span>
-								<p class="news-title">{title}</p>
+								<time datetime={publishedAt}>{formatNewsDate(publishedAt)}</time>
+								{category && <span class="tag">{category}</span>}
+								<a class="news-title" href={newsArticlePath(id)}>{title}</a>
 							</li>
 						))}
 					</ul>

@@ -1,9 +1,13 @@
+---
+const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const newsPath = `${homePath}news/`;
+---
 <footer>
   <div class="container footer-main">
     <div class="footer-info">
       <a
         class="footer-company"
-        href="#top"
+        href={homePath}
         aria-label="東和精工株式会社 トップ"
         ><span class="brand-word" aria-hidden="true"
           ><span>TOWA</span><span>SEIKO</span></span
@@ -14,8 +18,8 @@
       </address>
     </div>
     <nav class="footer-nav" aria-label="フッターナビゲーション">
-      <a href="#services">事業内容</a><a href="#about">私たちについて</a
-      ><a href="#news">お知らせ</a><a href="#contact">加工のご相談</a>
+      <a href={`${homePath}#services`}>事業内容</a><a href={`${homePath}#about`}>私たちについて</a
+      ><a href={newsPath}>お知らせ</a><a href={`${homePath}#contact`}>加工のご相談</a>
     </nav>
   </div>
   <div class="container footer-bottom">

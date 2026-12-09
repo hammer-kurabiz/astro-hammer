@@ -1,0 +1,50 @@
+---
+import sanitizeHtml from 'sanitize-html';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatNewsDate, getAllNews, newsPath } from '../../data/microcms-news';
+import '../../assets/scss/style-news.scss';
+
+export async function getStaticPaths() {
+  const articles = await getAllNews(true);
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const body = sanitizeHtml(article.body ?? '', {
+  allowedTags: ['p', 'br', 'h2', 'h3', 'h4', 'h5', 'h6', 'strong', 'em', 'b', 'i', 'u', 's', 'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'hr', 'a', 'img', 'figure', 'figcaption', 'table', 'caption', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td'],
+  allowedAttributes: {
+    a: ['href', 'title'],
+    img: ['src', 'alt', 'width', 'height', 'loading'],
+    th: ['scope', 'colspan', 'rowspan'],
+    td: ['colspan', 'rowspan'],
+  },
+  allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+  allowedSchemesByTag: { img: ['http', 'https'] },
+  allowProtocolRelative: false,
+}).trim();
+---
+
+<BaseLayout title={`${article.title} | 東和精工株式会社`} description={`${article.title}。東和精工株式会社からのお知らせです。`}>
+  <main id="main" class="news-page" tabindex="-1">
+    <div class="news-page-hero news-page-hero--article">
+      <div class="container">
+        <nav class="news-breadcrumb" aria-label="パンくずリスト">
+          <a href={homePath}>トップ</a><span aria-hidden="true">/</span><a href={newsPath}>お知らせ</a>
+        </nav>
+        <div class="news-meta">
+          <time datetime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+          {article.category && <span class="news-category">{article.category}</span>}
+        </div>
+        <h1>{article.title}</h1>
+      </div>
+    </div>
+
+    <div class="container news-page-content">
+      <article class="news-article" aria-label={article.title}>
+        {body && <div class="news-article-body" set:html={body} />}
+        <a class="news-back" href={newsPath}>お知らせ一覧へ戻る</a>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

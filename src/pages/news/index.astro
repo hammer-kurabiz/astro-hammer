@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatNewsDate, getAllNews, newsArticlePath } from '../../data/microcms-news';
+import { imageUrl } from '../../assets/img/image-url';
+import '../../assets/scss/style-news.scss';
+
+const articles = await getAllNews();
+const homePath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const coverImage = `url(${JSON.stringify(imageUrl('machining.jpg'))})`;
+---
+
+<BaseLayout title="お知らせ | 東和精工株式会社" description="東和精工株式会社からの営業案内や設備情報などのお知らせをご覧いただけます。">
+  <main id="main" class="news-page" tabindex="-1">
+    <div class="news-page-hero" style={{ '--news-cover': coverImage }}>
+      <div class="container">
+        <nav class="news-breadcrumb" aria-label="パンくずリスト">
+          <a href={homePath}>トップ</a><span aria-hidden="true">/</span><span aria-current="page">お知らせ</span>
+        </nav>
+        <h1>お知らせ</h1>
+      </div>
+    </div>
+
+    <div class="container news-page-content">
+      {articles.length > 0 ? (
+        <ul class="news-archive" aria-label="お知らせ一覧">
+          {articles.map(({ id, title, category, publishedAt }) => (
+            <li>
+              <a class="news-archive-link" href={newsArticlePath(id)}>
+                <span class="news-meta">
+                  <time datetime={publishedAt}>{formatNewsDate(publishedAt)}</time>
+                  {category && <span class="news-category">{category}</span>}
+                </span>
+                <span class="news-archive-title">{title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="news-empty">現在、公開中のお知らせはありません。</p>}
+    </div>
+  </main>
+</BaseLayout>

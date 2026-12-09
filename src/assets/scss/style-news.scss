@@ -1,0 +1,149 @@
+.news-page {
+  background: var(--paper);
+
+  &-hero {
+    padding-block: clamp(8rem, 13vw, 12rem) clamp(2.75rem, 7vw, 6rem);
+    background: linear-gradient(90deg, rgba(18, 36, 50, 0.94), rgba(18, 36, 50, 0.58)),
+      var(--news-cover, none) center 54% / cover;
+    background-color: var(--dark);
+    color: #fff;
+
+    h1 {
+      max-width: 22ch;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      letter-spacing: -0.055em;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    &--article h1 {
+      max-width: 28ch;
+      font-size: clamp(1.875rem, 4vw, 3.5rem);
+    }
+
+    .news-meta {
+      margin-bottom: 1rem;
+      color: #e0e6ee;
+    }
+  }
+
+  &-content {
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 7rem);
+  }
+}
+
+.news-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: #e0e6ee;
+  font-size: 0.875rem;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.news-archive {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  &-link {
+    display: grid;
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.75rem;
+    padding: 1.5rem 1rem;
+
+    &:hover,
+    &:focus-visible {
+      background-color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.625rem;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  &-title {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.875rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.news-category {
+  padding: 0.125rem 0.625rem;
+  border-radius: 3px;
+  background-color: #e4ebf1;
+  color: #344e68;
+}
+
+.news-article {
+  max-width: 52rem;
+  margin-inline: auto;
+
+  &-body {
+    overflow-wrap: anywhere;
+    margin-bottom: 2.5rem;
+
+    > * + * {
+      margin-block-start: 1.25em;
+    }
+
+    a {
+      color: #344e68;
+      text-decoration: underline;
+    }
+
+    img {
+      height: auto;
+    }
+
+    pre,
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 0.5rem;
+    }
+  }
+}
+
+.news-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid #476f9c;
+  border-radius: 3px;
+  color: #344e68;
+  font-weight: 700;
+}
